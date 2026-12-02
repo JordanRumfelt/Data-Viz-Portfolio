@@ -90,6 +90,9 @@
 					if (assignment === '4' || assignment === '5') {
 						const main = document.querySelector('#main .inner');
 						if (main) {
+							if (assignment === '5') {
+								main.classList.add('assignment-five');
+							}
 							main.querySelectorAll(':scope > h2, :scope > p, :scope > div[id^="assignment-chart"], :scope > br').forEach(element => element.remove());
 						}
 					}
@@ -249,7 +252,16 @@
 										loading="lazy"
 										allowfullscreen>
 									</iframe>
-									<p>This view evaluates performance by Sales Channel across total sales, order volume, and sales reversals. BinderPOS TCG is the primary revenue and order engine, generating $417,482.16 across 7,641 orders, well ahead of the Online Store ($48,725.74 across 735 orders), Draft Orders ($19,490.22 across 145 orders), and Fanatics Collect ($13,475.19 across 275 orders). While secondary/direct channels like Draft Orders and Shop show higher per-order values, the Online Store accounts for 85.798% (-$3,896.63) of tracked sales reversals, highlighting e-commerce order adjustments or returns as a key area for operational optimization.</p>
+									<p style="margin-bottom: 3em;">This view evaluates performance by Sales Channel across total sales, order volume, and sales reversals. BinderPOS TCG is the primary revenue and order engine, generating $417,482.16 across 7,641 orders, well ahead of the Online Store ($48,725.74 across 735 orders), Draft Orders ($19,490.22 across 145 orders), and Fanatics Collect ($13,475.19 across 275 orders). While secondary/direct channels like Draft Orders and Shop show higher per-order values, the Online Store accounts for 85.798% (-$3,896.63) of tracked sales reversals, highlighting e-commerce order adjustments or returns as a key area for operational optimization.</p>
+									<h3 style="margin-bottom: 0.5em;">Interactive Map</h3>
+									<iframe
+										title="Q3 New Customer Acquisition by State &amp; City Tableau visualization"
+										src="https://public.tableau.com/views/NewQ3Customers/Q3NewCustomerAcquisitionbyStateCity?:showVizHome=no&amp;:embed=true"
+										style="display:block; width:100%; height:850px; border:0; margin:0 auto 0.5in;"
+										loading="lazy"
+										allowfullscreen>
+									</iframe>
+									<p><strong>Q3 Customer Growth Overview:</strong> Tracks new Q3 customers at the state and city level to show top-performing markets and identify under-reached regions for Q4.</p>
 								</article>
 							`);
 						}

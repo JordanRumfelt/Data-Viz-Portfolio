@@ -255,6 +255,46 @@ input, select, textarea {
 		font-size: 1.25em;
 	}
 
+	#main .inner.assignment-five > h1 {
+		font-size: 2.8875em;
+	}
+
+	#main .inner.assignment-five .assignment-report h2 {
+		font-size: 1.155em;
+	}
+
+	#main .inner.assignment-five .assignment-report h3 {
+		font-size: 1.05em;
+	}
+
+	#main .inner.assignment-five .assignment-report h4 {
+		font-size: 0.84em;
+	}
+
+	@media screen and (max-width: 736px) {
+
+		#main .inner.assignment-five > h1 {
+			font-size: 2.1em;
+		}
+
+		#main .inner.assignment-five .assignment-report h2 {
+			font-size: 1.05em;
+		}
+
+		#main .inner.assignment-five .assignment-report h3 {
+			font-size: 0.84em;
+		}
+
+	}
+
+	@media screen and (max-width: 360px) {
+
+		#main .inner.assignment-five > h1 {
+			font-size: 1.8375em;
+		}
+
+	}
+
 	sub {
 		font-size: 0.8em;
 		position: relative;
