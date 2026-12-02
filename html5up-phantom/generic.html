@@ -76,25 +76,27 @@
 					const params = new URLSearchParams(window.location.search);
 					const assignment = params.get('assignment');
 					if (assignment) {
-						const title = 'Assignment ' + assignment;
+						const title = assignment === '5' ? "L.T.'s Hobbies & Games Q3 Sales Data" : 'Assignment ' + assignment;
 						document.title = title;
 						const heading = document.getElementById('assignment-title');
 						if (heading) {
 							heading.textContent = title;
+							if (assignment === '5') {
+								heading.style.marginBottom = '1in';
+							}
 						}
 					}
 
 					if (assignment === '4' || assignment === '5') {
 						const main = document.querySelector('#main .inner');
 						if (main) {
-							main.querySelectorAll(':scope > h2, :scope > p').forEach(element => element.remove());
+							main.querySelectorAll(':scope > h2, :scope > p, :scope > div[id^="assignment-chart"], :scope > br').forEach(element => element.remove());
 						}
 					}
 
 					if (assignment === '4') {
 						const main = document.querySelector('#main .inner');
 						if (main) {
-							main.querySelectorAll(':scope > div[id^="assignment-chart"], :scope > br').forEach(element => element.remove());
 							main.insertAdjacentHTML('beforeend', `
 								<section class="datawrapper-tutorial" aria-labelledby="datawrapper-tutorial-title">
 									<h2 id="datawrapper-tutorial-title">Datawrapper Tutorial</h2>
@@ -156,6 +158,99 @@
 									<br /><br />
 									<p>Compared to the other tools we have used in class this tool is simple and easy to use. I would use this tool if I had a basic dataset and needed to create a visualization quickly.</p>
 								</section>
+							`);
+						}
+					}
+
+					if (assignment === '5') {
+						const main = document.querySelector('#main .inner');
+						if (main) {
+							main.insertAdjacentHTML('beforeend', `
+								<article class="assignment-report">
+									<h2>Q3 Performance Preface: Next Steps &amp; Recommendations</h2>
+									<p>This report examines Q3 sales, unit volume, and sales reversals to help identify low-performing inventory to phase out and high-performing lines to prioritize. Because Q3 acts as a pre-holiday baseline and the charts below reflect net sales, net items sold, and reversals rather than wholesale cost, pairing these findings with cost of goods sold (COGS) and seasonal demand will help separate true dead weight from items that gain traction during Q4. All null values were removed from the visualizations where unneeded.</p>
+
+									<h3>Key Steps Forward for Your Store</h3>
+									<ul>
+										<li>Cut or scale back clear Q3 slow-movers: Discount, bundle, or stop reordering items at the bottom of both unit volume and net sales (such as Digimon Single, Shadow's Edge, and Let's Play Bricks), while evaluating higher-ticket or giftable low-volume items (Bandai Model Kits, Lorcana Sealed) with a Q4 lens before cutting them.</li>
+										<li>Double down on core revenue &amp; traffic drivers: Protect stock depth on top-performing lines—led by Pokemon and Magic: The Gathering (sealed and singles)—and strong secondary lines like One Piece and Warhammer 40K. Keep high-repeat add-ons (Drinks, Toploaders, Dragon Shield Sleeves) visible to capture extra margin.</li>
+										<li>Reduce reversal leakage: Audit why Magic The Gathering Sealed and the Online Store account for heavy reversal volume so pre-order cancellations, listing accuracy, or fulfillment issues don't erode top-line gains.</li>
+									</ul>
+
+									<h3>Suggestions Going Forward</h3>
+									<ul>
+										<li>Layer in COGS to verify true profit: Compare wholesale costs against net sales to confirm which sealed products, singles, or accessories generate the highest net profit dollars.</li>
+										<li>Apply a simple decision rule: Reinvest in high-sales / high-turnover lines, fix friction on high-sales / high-reversal items, and clear out low-sales / low-turnover SKUs.</li>
+										<li>Use Q3 as a benchmark for Q4: Re-check the lowest-selling and lowest-revenue views after Q4 to see which slow Q3 items were seasonal versus permanently stagnant.</li>
+									</ul>
+
+									<h3>Q3 Top 5 vs. Bottom 5 Product Snapshot</h3>
+									<h4>Top 5 by Unit Volume (Net Items Sold)</h4>
+									<ol>
+										<li>Pokemon Single — 11,105 units</li>
+										<li>MTG Single — 4,379 units</li>
+										<li>Magic The Gathering Sealed — 1,878 units</li>
+										<li>Pokemon Sealed (ranked #4 by volume)</li>
+										<li>One Piece Single — 1,326 units</li>
+									</ol>
+
+									<h4>Top 5 by Revenue (Net Sales)</h4>
+									<ol>
+										<li>Pokemon Single — $59,531.47</li>
+										<li>Magic The Gathering Sealed (ranked #2 by revenue)</li>
+										<li>Pokemon Sealed — $39,432.60</li>
+										<li>MTG Single — $36,829.36</li>
+										<li>Warhammer 40K — $18,501.97</li>
+									</ol>
+
+									<h4>Bottom 5 by Unit Volume (Least Products Sold)</h4>
+									<ol>
+										<li>Bandai Model Kits — 1 unit</li>
+										<li>Halo Flashpoint — 1 unit</li>
+										<li>Let's Play Bricks — 1 unit</li>
+										<li>Warhammer Age of Sigmar — 1 unit</li>
+										<li>Digimon Single (tied with Shadow's Edge) — 2 units</li>
+									</ol>
+
+									<h4>Bottom 5 by Revenue (Least Net Sales)</h4>
+									<ol>
+										<li>Digimon Single — $6.80</li>
+										<li>Shadow's Edge — $21.98</li>
+										<li>Let's Play Bricks — $44.99</li>
+										<li>The Army Painter Paint — $59.85</li>
+										<li>Flesh And Blood Single — $61.96</li>
+									</ol>
+
+									<h3 style="margin-bottom: 0.5em;">Least Sold</h3>
+									<iframe
+										title="Least Sold Tableau visualization"
+										src="https://public.tableau.com/views/LeastSold/LeastProfitableProducts?:showVizHome=no&amp;:embed=true"
+										style="display:block; width:100%; height:835px; border:0; margin:0 auto 0.5in;"
+										loading="lazy"
+										allowfullscreen>
+									</iframe>
+									<p style="margin-bottom: 3em;">This view tracks the lowest-performing product types by Net Items Sold and Net Sales to highlight slow-moving inventory and revenue tail behavior across tabletop, trading card, and hobby lines. While single/niche items such as Digimon Single ($6.80) and Shadow's Edge ($21.98) sit at the bottom of net sales, higher-ticket or sealed products—including Lorcana Sealed ($149.97 across 7 units), The Army Painter Speedpaint ($173.71), and Bandai Model Kits ($115.99 on 1 unit)—generate stronger revenue per sale despite low unit counts. Comparing volume against net sales helps separate true dead/low-margin stock from higher-value items that may benefit from improved placement, bundling, or targeted promotion.</p>
+
+									<h3 style="margin-bottom: 0.5em;">Most Sold</h3>
+									<iframe
+										title="Most Sold Tableau visualization"
+										src="https://public.tableau.com/views/MostSold_17960033167180/MostSoldProducts?:showVizHome=no&amp;:embed=true"
+										style="display:block; width:100%; height:835px; border:0; margin:0 auto 0.5in;"
+										loading="lazy"
+										allowfullscreen>
+									</iframe>
+									<p style="margin-bottom: 3em;">This dashboard provides an overview of top-performing product categories across Net Items Sold, Net Sales, and Sales Reversals. Pokemon Single leads across the board—ranking #1 in both unit volume (11,105 units) and net sales ($59,531.47)—followed in volume by MTG Single (4,379 units; $36,829.36) and in revenue by Magic The Gathering Sealed and Pokemon Sealed ($39,432.60). On the risk side, Magic The Gathering Sealed accounts for the highest volume of sales reversals (-1,386), outpacing Pokemon Single (-865) and MTG Single (-763). Together, these views highlight a strong core TCG and hobby revenue engine while pinpointing sealed MTG reversals as a key area for operational review.</p>
+
+									<h3 style="margin-bottom: 0.5em;">Overall, Most Important</h3>
+									<iframe
+										title="Overall, Most Important Tableau visualization"
+										src="https://public.tableau.com/views/OverallMostImportant/Dashboard1?:showVizHome=no&amp;:embed=true"
+										style="display:block; width:100%; height:850px; border:0; margin:0 auto 0.5in;"
+										loading="lazy"
+										allowfullscreen>
+									</iframe>
+									<p>This view evaluates performance by Sales Channel across total sales, order volume, and sales reversals. BinderPOS TCG is the primary revenue and order engine, generating $417,482.16 across 7,641 orders, well ahead of the Online Store ($48,725.74 across 735 orders), Draft Orders ($19,490.22 across 145 orders), and Fanatics Collect ($13,475.19 across 275 orders). While secondary/direct channels like Draft Orders and Shop show higher per-order values, the Online Store accounts for 85.798% (-$3,896.63) of tracked sales reversals, highlighting e-commerce order adjustments or returns as a key area for operational optimization.</p>
+								</article>
 							`);
 						}
 					}
